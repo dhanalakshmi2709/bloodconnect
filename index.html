@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <title>BloodConnect | Find a Blood Donor</title>
+  <style>
+    :root{--red:#b91c1c;--red2:#dc2626;--ink:#18212f;--muted:#667085;--line:#f0d6d6;--bg:#fff8f8;--card:#fff;--green:#16834b}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{background:#fff;border-bottom:1px solid #f2e2e2;position:sticky;top:0;z-index:5}
+    .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:1.25rem;font-weight:850;color:var(--red);letter-spacing:-.5px}.brand span{color:#263244}
+    nav{display:flex;gap:22px;align-items:center;font-size:.94rem;color:#475467}
+    nav a:hover{color:var(--red)}.nav-cta,.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--red);color:#fff;font-weight:750;cursor:pointer}
+    .hero{padding:68px 0 54px;background:radial-gradient(circle at 85% 15%,#ffe1e1 0,transparent 30%),linear-gradient(120deg,#fff 0%,#fff3f3 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .eyebrow{display:inline-block;background:#fee2e2;color:#991b1b;border-radius:99px;padding:7px 12px;font-size:.8rem;font-weight:800}
+    h1{font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.05;letter-spacing:-2px;margin:18px 0}
+    h1 em{font-style:normal;color:var(--red)}.lead{font-size:1.08rem;line-height:1.7;color:var(--muted);max-width:590px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn.secondary{background:#fff;color:var(--red);border:1px solid #efb5b5}
+    .drop-card{background:#fff;border:1px solid #f4dada;border-radius:28px;padding:30px;box-shadow:0 18px 55px #8b171714;text-align:center}
+    .drop{width:100px;height:125px;margin:0 auto 14px;background:linear-gradient(145deg,#ef4444,#991b1b);border-radius:55% 55% 55% 8%;transform:rotate(45deg);position:relative;box-shadow:inset -10px -8px 18px #6b101055}
+    .drop:after{content:"";position:absolute;width:27px;height:45px;border-radius:50%;background:#ffffff35;top:19px;left:24px}
+    .drop-card h3{margin:20px 0 7px}.drop-card p{color:var(--muted);line-height:1.55;margin:0}
+    section{padding:58px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:2rem;margin:0 0 8px;letter-spacing:-.7px}.section-head p{color:var(--muted);margin:0}
+    .search-panel,.panel{background:#fff;border:1px solid #f0dddd;border-radius:20px;padding:24px;box-shadow:0 8px 25px #3b101008}
+    .fields{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:13px;align-items:end}
+    label{display:block;font-size:.82rem;font-weight:750;margin:0 0 7px;color:#344054}
+    input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d9dfe8;border-radius:11px;font:inherit;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#dc6b6b;box-shadow:0 0 0 3px #fee2e2}
+    .note{font-size:.82rem;color:var(--muted);line-height:1.5;margin:14px 0 0}
+    .results-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.results-top h3{margin:0}
+    .results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .donor{background:#fff;border:1px solid #f0dddd;border-radius:17px;padding:18px}.blood{display:inline-flex;align-items:center;justify-content:center;background:#fee2e2;color:#991b1b;font-weight:900;border-radius:12px;width:48px;height:48px;font-size:1rem}
+    .donor h4{margin:12px 0 4px}.donor p{margin:4px 0;color:var(--muted);font-size:.9rem}.demo-tag{font-size:.72rem;color:#8a4b00;background:#fff4d6;padding:5px 8px;border-radius:99px;display:inline-block;margin-top:10px}
+    .empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #e5baba;border-radius:16px;grid-column:1/-1}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel h3{margin:0 0 8px}.panel>p{color:var(--muted);line-height:1.55;margin-top:0}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.full{grid-column:1/-1}
+    .check{display:flex;align-items:flex-start;gap:9px;font-size:.82rem;color:var(--muted);line-height:1.45}.check input{width:auto;margin-top:3px}
+    .status{margin-top:12px;font-size:.9rem;color:var(--green);font-weight:700;min-height:20px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;border:1px solid #f0dddd;border-radius:17px;padding:20px}.step b{display:block;color:var(--red);font-size:1.4rem;margin-bottom:8px}.step p{color:var(--muted);line-height:1.5;margin-bottom:0}
+    .safety{background:#fff1f1;border:1px solid #f2cccc;border-radius:16px;padding:18px;line-height:1.6;color:#6b2424}
+    footer{background:#1f2937;color:#e5e7eb;padding:28px 0;margin-top:20px}footer p{margin:6px 0;color:#cbd5e1;font-size:.86rem}
+    .mobile-menu{display:none}
+    @media(max-width:800px){.hero-grid,.two-col{grid-template-columns:1fr}.drop-card{max-width:360px;margin:auto}.fields{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+    @media(max-width:560px){nav{display:none}.mobile-menu{display:block}.fields,.form-grid,.results{grid-template-columns:1fr}.hero{padding:48px 0 38px}section{padding:42px 0}.search-panel,.panel{padding:18px}.results-top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">🩸 Blood<span>Connect</span></a>
+    <nav><a href="#find">Find a donor</a><a href="#register">Become a donor</a><a href="#request">Blood request</a><a href="#safety">Safety</a></nav>
+    <a class="nav-cta" href="#find">Find blood</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">A community-powered blood donor finder</span>
+        <h1>Every drop can make a <em>difference.</em></h1>
+        <p class="lead">Find potential blood donors by blood group and city, register your willingness to donate, and help people connect during urgent situations.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#find">Find a donor</a>
+          <a class="btn secondary" href="#register">Become a donor</a>
+        </div>
+      </div>
+      <div class="drop-card">
+        <div class="drop"></div>
+        <h3>Be someone's reason to hope.</h3>
+        <p>One willing donor can make a meaningful difference to a patient and their family.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="find">
+    <div class="wrap">
+      <div class="section-head"><h2>Find a blood donor</h2><p>Choose a blood group and enter a city to see matching demo listings.</p></div>
+      <div class="search-panel">
+        <div class="fields">
+          <div><label for="bloodGroup">Blood group</label><select id="bloodGroup"><option value="">All groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+          <div><label for="city">City / area</label><input id="city" placeholder="e.g. Coimbatore" /></div>
+          <div><label for="availability">Availability</label><select id="availability"><option value="">Any availability</option><option>Available</option><option>Contact to confirm</option></select></div>
+          <button class="btn" id="searchBtn">Search donors</button>
+        </div>
+        <p class="note">The names below are sample demo profiles only. They are not real donors and cannot be contacted.</p>
+      </div>
+      <div class="results-top"><h3 id="resultTitle">Sample donor listings</h3><span class="note" id="resultCount">3 demo profiles</span></div>
+      <div class="results" id="results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="register">
+    <div class="wrap two-col">
+      <div class="panel">
+        <h3>Become a donor</h3>
+        <p>Register your interest in donating. This demo keeps entries only in this browser and does not publish your details online.</p>
+        <form id="donorForm" class="form-grid">
+          <div><label for="donorName">Name</label><input id="donorName" required maxlength="60" placeholder="Your name" /></div>
+          <div><label for="donorBlood">Blood group</label><select id="donorBlood" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+          <div><label for="donorCity">City / area</label><input id="donorCity" required maxlength="80" placeholder="e.g. Coimbatore" /></div>
+          <div><label for="donorAvailability">Availability</label><select id="donorAvailability"><option>Contact to confirm</option><option>Available</option></select></div>
+          <label class="check full"><input type="checkbox" required /> I understand this is a local demo and my information is stored only in this browser.</label>
+          <div class="full"><button class="btn" type="submit">Save demo profile</button><div class="status" id="donorStatus"></div></div>
+        </form>
+      </div>
+      <div class="panel" id="request">
+        <h3>Need blood urgently?</h3>
+        <p>Use this form to prepare a request message. For immediate medical needs, contact the treating hospital or a licensed blood bank directly.</p>
+        <form id="requestForm" class="form-grid">
+          <div><label for="patientBlood">Required blood group</label><select id="patientBlood" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+          <div><label for="units">Units needed</label><select id="units"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
+          <div class="full"><label for="hospital">Hospital / city</label><input id="hospital" required maxlength="120" placeholder="Hospital name and city" /></div>
+          <div class="full"><label for="requestContact">Hospital blood bank contact (optional)</label><input id="requestContact" maxlength="80" placeholder="Official contact details" /></div>
+          <div class="full"><button class="btn" type="submit">Create request message</button><div class="status" id="requestStatus"></div></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>How it works</h2><p>Simple steps to help people connect responsibly.</p></div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Search</h3><p>Choose the required blood group and enter the city or area.</p></div>
+        <div class="step"><b>02</b><h3>Verify</h3><p>Confirm donor availability and eligibility through the hospital or blood bank.</p></div>
+        <div class="step"><b>03</b><h3>Connect safely</h3><p>Share contact information only with consent and through a trusted channel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <div class="wrap">
+      <div class="safety"><strong>Important safety notice:</strong> BloodConnect is a student project prototype, not a medical service or verified donor registry. Donor eligibility, blood-group compatibility, stock availability, and transfusion decisions must be confirmed by qualified healthcare professionals and licensed blood banks. Do not rely on this demo for emergencies. Do not publish anyone's phone number, address, or health information without explicit permission.</div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><strong>🩸 BloodConnect</strong><p>Connecting people with the spirit of blood donation.</p><p>Student project prototype · Demo data only · Not for emergency use</p></div></footer>
+
+<script>
+  const demoDonors = [
+    {name:"Demo Donor 01", blood:"O+", city:"Coimbatore", availability:"Available"},
+    {name:"Demo Donor 02", blood:"A+", city:"Coimbatore", availability:"Contact to confirm"},
+    {name:"Demo Donor 03", blood:"B+", city:"Tiruppur", availability:"Available"}
+  ];
+  const results = document.getElementById("results");
+  function renderDonors(list){
+    results.innerHTML = "";
+    if(!list.length){ results.innerHTML = '<div class="empty">No matching demo profiles. Try another blood group or city.</div>'; return; }
+    list.forEach(d=>{
+      const card=document.createElement("article"); card.className="donor";
+      card.innerHTML=`<div class="blood">${d.blood}</div><h4>${escapeHtml(d.name)}</h4><p>📍 ${escapeHtml(d.city)}</p><p>Availability: ${escapeHtml(d.availability)}</p><span class="demo-tag">DEMO PROFILE · NOT REAL</span>`;
+      results.appendChild(card);
+    });
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function search(){
+    const blood=document.getElementById("bloodGroup").value;
+    const city=document.getElementById("city").value.trim().toLowerCase();
+    const availability=document.getElementById("availability").value;
+    const matches=demoDonors.filter(d=>(!blood||d.blood===blood)&&(!city||d.city.toLowerCase().includes(city))&&(!availability||d.availability===availability));
+    renderDonors(matches);
+    document.getElementById("resultTitle").textContent="Search results";
+    document.getElementById("resultCount").textContent=`${matches.length} demo profile${matches.length===1?"":"s"}`;
+  }
+  document.getElementById("searchBtn").addEventListener("click",search);
+  renderDonors(demoDonors);
+
+  document.getElementById("donorForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const profile={name:document.getElementById("donorName").value.trim(),blood:document.getElementById("donorBlood").value,city:document.getElementById("donorCity").value.trim(),availability:document.getElementById("donorAvailability").value};
+    try{
+      const saved=JSON.parse(localStorage.getItem("bloodconnect_demo_profiles")||"[]");
+      saved.push(profile); localStorage.setItem("bloodconnect_demo_profiles",JSON.stringify(saved));
+      document.getElementById("donorStatus").textContent="Demo profile saved on this device only. It is not visible to other users.";
+      e.target.reset();
+    }catch(err){document.getElementById("donorStatus").textContent="Could not save in this browser. Please try again.";}
+  });
+  document.getElementById("requestForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const blood=document.getElementById("patientBlood").value, units=document.getElementById("units").value, hospital=document.getElementById("hospital").value.trim(), contact=document.getElementById("requestContact").value.trim();
+    const message=`Blood request: ${blood} · Units: ${units} · Hospital/city: ${hospital}${contact?" · Official contact: "+contact:""}`;
+    const status=document.getElementById("requestStatus");
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(message).then(()=>status.textContent="Request message copied. Share it only with trusted hospital/blood-bank contacts.").catch(()=>status.textContent=message);
+    }else status.textContent=message;
+  });
+</script>
+</body>
+</html>
